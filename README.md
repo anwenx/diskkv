@@ -214,3 +214,21 @@ numbers are claimed here, so measure on your own machine.
 Based on the Bitcask log-structured design (Riak). The
 [avinassh/go-caskdb](https://github.com/avinassh/go-caskdb) project was used as
 a learning reference; this repository is an independent implementation.
+
+## Benchmarks & Testing
+
+Measured on Linux (`amd64`), AMD Ryzen 5 4600H:
+
+| Operation | Latency | Throughput | Memory | Allocs |
+| :--- | :--- | :--- | :--- | :--- |
+| `Get` | 827.2 ns/op (0.83 µs) | ~1.21M ops/sec | 16 B/op | 1 allocs/op |
+| `Set` | 82,364 ns/op (82.4 µs) | ~12.1K ops/sec | 311 B/op | 3 allocs/op |
+| `ScanPrefix` | 9,227 ns/op (9.2 µs) | ~108.4K ops/sec | 1013 B/op | 14 allocs/op |
+| `Compact` | 281,623 ns/op (281.6 µs) | ~3.55K ops/sec | 12048 B/op | 220 allocs/op |
+
+**Test Coverage (with `-race`):**
+- `internal/storage`: **85.7%**
+- `cmd/diskkv`: **87.0%**
+
+### Benchmark Output
+![diskkv Benchmark Results](assets/benchmarks.png)
